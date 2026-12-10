@@ -63,3 +63,29 @@ Both feature configurations will be retained for further development of EduPulse
 - The dataset does not contain unique student identifiers or longitudinal records.
 - Results should be validated further before real-world deployment.
 
+## Actual vs Predicted Analysis
+
+The Random Forest model was evaluated using actual versus predicted grade plots and residual analysis.
+
+### With Previous Grades
+- Most predictions were relatively close to the ideal prediction line.
+- The model achieved an MAE of 1.188, RMSE of 2.007 and R² score of 0.804.
+- A few larger prediction errors were observed.
+
+### Without Previous Grades
+- Predictions were more scattered around the ideal prediction line.
+- The model achieved an MAE of 2.994, RMSE of 3.748 and R² score of 0.315.
+- The model tended to overestimate lower grades and underestimate higher grades.
+
+### Residual Analysis
+
+Residuals were calculated using:
+
+`Residual = Actual Grade - Predicted Grade`
+
+The model with previous grades showed errors more concentrated around zero. The model without previous grades showed a noticeable pattern in its residuals, indicating difficulty predicting students at the lower and higher ends of the grade range.
+
+### Conclusion
+
+Including previous academic grades significantly improved the Random Forest model's predictive performance. However, prediction errors remain, and further validation is required before using the model for real-world academic support decisions.
+
