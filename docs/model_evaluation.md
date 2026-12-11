@@ -89,3 +89,18 @@ The model with previous grades showed errors more concentrated around zero. The 
 
 Including previous academic grades significantly improved the Random Forest model's predictive performance. However, prediction errors remain, and further validation is required before using the model for real-world academic support decisions.
 
+### Investigation of Zero Final Grades
+
+During exploratory data analysis, 38 out of 395 students (9.62%) were found to have a final grade (G3) of zero.
+
+Further investigation showed:
+
+- 13 students had a previous grade (G2) of zero.
+- 25 students had a previous grade greater than zero.
+- 18 students had no previous academic failures.
+- 20 students had at least one previous failure.
+
+These results indicate that previous grades and failure history alone cannot fully explain all zero-grade outcomes. Since the dataset does not provide additional information explaining these cases, the records were retained rather than removed.
+
+This limitation is considered during model evaluation and interpretation.
+
