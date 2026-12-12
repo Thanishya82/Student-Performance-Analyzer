@@ -1,0 +1,7 @@
+Feature Set,Algorithm,MAE,RMSE,R2 Score
+With Previous Grades,Linear Regression,1.647,2.378,0.724
+With Previous Grades,Decision Tree,1.316,2.571,0.678
+With Previous Grades,Random Forest,1.188,2.007,0.804
+Without Previous Grades,Linear Regression,3.395,4.196,0.141
+Without Previous Grades,Decision Tree,3.57,4.776,-0.112
+Without Previous Grades,Random Forest,2.994,3.748,0.315
