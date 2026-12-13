@@ -216,3 +216,46 @@ The comparison produced the following important findings:
 
 | Metric | With Previous Grades | Without Previous Grades |
 |
+
+## 9. Hyperparameter Tuning and Model Comparison
+
+### Objective
+The objective of this experiment was to determine whether hyperparameter tuning could improve the performance of the baseline Random Forest model.
+
+### Experimental Setup
+- Algorithm: Random Forest Regressor
+- Dataset: Mathematics student performance dataset
+- Total records: 395
+- Train-test split: 80:20
+- Random state: 42
+- Cross-validation: 5-fold
+- Hyperparameter search: RandomizedSearchCV
+- Number of parameter combinations tested: 20
+
+Two feature configurations were evaluated:
+1. With previous grades (G1 and G2).
+2. Without previous grades (G1 and G2).
+
+### Results
+
+| Feature Set | Model | CV MAE | Test MAE | Test RMSE | Test R² |
+|---|---|---:|---:|---:|---:|
+| With grades | Baseline Random Forest | 0.945 | 1.188 | 2.007 | 0.804 |
+| With grades | Tuned Random Forest | 0.936 | 1.200 | 1.999 | 0.805 |
+| Without grades | Baseline Random Forest | 2.935 | 2.994 | 3.748 | 0.315 |
+| Without grades | Tuned Random Forest | 2.931 | 3.017 | 3.791 | 0.299 |
+
+### Observations
+- Hyperparameter tuning produced only a very small improvement in cross-validation MAE for both feature configurations.
+- For the model with previous grades, test MAE increased slightly from 1.188 to 1.200.
+- For the model without previous grades, test MAE increased from 2.994 to 3.017.
+- The tuned model without previous grades also showed a decrease in test R² from 0.315 to 0.299.
+- The baseline model therefore remains preferable based on the current test-set results.
+
+### Conclusion
+Hyperparameter tuning did not produce a meaningful or consistent improvement over the baseline Random Forest model. The baseline configuration remains the preferred candidate for further evaluation.
+
+The results also reinforce the importance of previous academic grades (G1 and G2) in predicting final grades.
+
+### Limitations
+The experiment uses a relatively small dataset and one fixed train-test split. The results should not be interpreted as proof that the baseline model will generalize equally well to all student populations.
