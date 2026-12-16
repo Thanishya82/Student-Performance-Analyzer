@@ -120,42 +120,92 @@ Random Forest currently performs best among the three tested algorithms.
   - `student_performance_with_grades.pkl`
   - `student_performance_without_grades.pkl`
 - Saved model configuration and evaluation information.
-- Verified that the saved model could be loaded successfully and generate predictions.
+- Verified that the saved models could be loaded successfully and generate predictions.
 
-## 8. Backend Development – Initial Setup
+## 8. Backend Development Using FastAPI
 
 - Installed and configured FastAPI and Uvicorn in the project virtual environment.
-- Created the initial FastAPI application (`backend/main.py`).
+- Created the FastAPI application (`backend/main.py`).
 - Implemented the following API endpoints:
   - GET `/` – Welcome endpoint.
   - GET `/health` – Backend health check.
-  - POST `/predict` – Student final-grade prediction.
-- Implemented automatic model selection based on the availability of previous grades.
-- Successfully started the local backend server.
-- Verified that both saved ML models load successfully during application startup.
+  - POST `/predict` – Accepts student information and returns the predicted final grade.
+- Implemented automatic model selection based on the availability of previous grades:
+  - Uses the model with previous grades when both G1 and G2 are provided.
+  - Uses the model without previous grades when both are omitted.
+  - Rejects requests when only one previous grade is provided.
+- Integrated the saved Random Forest models with the prediction endpoint.
+- Implemented input validation for:
+  - Missing required fields.
+  - Null values.
+  - Empty and whitespace-only values.
+  - Invalid categorical values.
+  - Numeric values outside permitted ranges.
+- Added appropriate error handling and validation messages.
+- Successfully started the local FastAPI server and verified that both saved models load correctly.
 
 ### Current Backend Status
 
 - FastAPI server starts successfully.
 - Both saved ML models load without errors.
-- API endpoint testing and prediction verification are pending.
+- All implemented API endpoints have been tested.
+- Both prediction pathways have been verified.
 
-## 9. Upcoming Development
+## 9. API Testing and Validation
 
-- [ ] Test all FastAPI endpoints.
-- [ ] Verify predictions using actual student records.
-- [ ] Test both model-selection pathways.
-- [ ] Complete backend development.
-- [ ] Develop the frontend dashboard using Streamlit.
-- [ ] Integrate the frontend with the FastAPI backend.
-- [ ] Implement student academic risk categorization.
-- [ ] Integrate explainable AI.
-- [ ] Develop personalized improvement recommendations.
-- [ ] Perform application-level testing.
-- [ ] Complete project documentation and final deployment.
+- Tested the API endpoints using FastAPI Swagger UI (`/docs`).
+- Verified predictions using both model configurations:
+  - With previous grades (G1 and G2).
+  - Without previous grades.
+- Tested different G1 and G2 combinations and verified that predictions were returned.
+- Tested missing required input fields.
+- Tested null values and empty categorical inputs.
+- Tested whitespace-only values.
+- Tested invalid categorical values, including an invalid school value (`AB`).
+- Verified that the API displays the allowed categorical values when invalid inputs are supplied.
+- Tested numeric values outside the permitted ranges, including negative absences.
+- Verified that providing only G1 or only G2 returns the appropriate validation error.
+- Confirmed that all executed API test cases passed.
+- Created `docs/api_testing.md` to document the test cases, expected results, actual results, and testing status.
+
+## 10. Frontend Development Using Streamlit
+
+- Installed and verified Streamlit and Requests in the project virtual environment.
+- Created the frontend application file (`frontend/app.py`).
+- Developed the initial student information input interface using Streamlit.
+- Organised the interface into the following sections:
+  - Student Information
+  - Academic Information
+  - Family and Lifestyle Information
+  - Support and Activities
+  - Previous Grades
+- Added input controls such as dropdown menus, number inputs, and checkboxes.
+- Implemented an optional input mechanism for G1 and G2.
+- Added a prediction button to collect student information and send it to the FastAPI prediction endpoint.
+- Implemented basic API response handling to display predicted grades and error messages.
+- Successfully launched the Streamlit frontend locally.
+- Started the FastAPI backend and Streamlit frontend simultaneously using separate terminals.
+
+### Current Frontend Status
+
+- Initial Streamlit interface has been created.
+- Frontend application launches successfully.
+- FastAPI backend and Streamlit frontend can run simultaneously.
+- End-to-end prediction testing through the frontend is pending.
+
+## 11. Upcoming Development
+
+- [ ] Test the complete frontend-to-backend prediction workflow.
+- [ ] Verify predictions through Streamlit with and without previous grades.
+- [ ] Improve the frontend layout, styling, and user experience.
+- [ ] Develop student academic risk categorization.
+- [ ] Implement explainable AI to provide insights into prediction results.
+- [ ] Develop personalized student improvement recommendations.
+- [ ] Explore database integration for storing and managing student records.
+- [ ] Perform complete application-level testing.
+- [ ] Update project documentation.
+- [ ] Prepare the application for deployment.
 
 ---
 
 *This document will be updated as development progresses.*
-
-
