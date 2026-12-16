@@ -1,0 +1,5 @@
+Feature Set,Model,CV MAE,CV MAE Std,Test MAE,Test RMSE,Test R2,Best Parameters
+WITH Previous Grades,Baseline Random Forest,0.944671130952381,0.19130132796976285,1.1876582278481014,2.006870398772266,0.8035835399540525,Default baseline settings
+WITH Previous Grades,Tuned Random Forest,0.9355840026864927,0.184750696699385,1.199812890381275,1.9990894281476645,0.8051036659663997,"{'model__n_estimators': 500, 'model__min_samples_split': 2, 'model__min_samples_leaf': 2, 'model__max_features': 1.0, 'model__max_depth': 10}"
+WITHOUT Previous Grades,Baseline Random Forest,2.935092509920635,0.2840952791787534,2.993607594936709,3.7484824355491186,0.3147481990200983,Default baseline settings
+WITHOUT Previous Grades,Tuned Random Forest,2.9307599193224503,0.32783818394639763,3.0170141679988576,3.79148580707788,0.2989353090806677,"{'model__n_estimators': 200, 'model__min_samples_split': 10, 'model__min_samples_leaf': 1, 'model__max_features': 0.7, 'model__max_depth': 10}"
